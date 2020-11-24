@@ -1,0 +1,1 @@
+Tellstick ZNet Lite v2
