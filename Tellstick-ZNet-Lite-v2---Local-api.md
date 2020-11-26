@@ -2,6 +2,9 @@ The built in documentation for the local api in the ZNet Lite v2 is pretty usele
 Here are my findings about the local api.
 
 # System
+
+## Get system info
+
 ```HTTP
 GET /api/system/info HTTP/1.1
 Host: your-znet-host
@@ -14,11 +17,67 @@ Host: your-znet-host
 ```
 
 # Sensors
-sensors/list: Returns a list of all sensors associated with the current user
-sensor/info: Returns information about a specific sensor.
+
+## List all sensors
+
+```HTTP
+GET /api/sensors/list HTTP/1.1
+Host: your-znet-host
+
+{
+  "sensor": [
+    {
+      "battery": 253,
+      "id": 1,
+      "model": "temperaturehumidity",
+      "name": "Temp One",
+      "novalues": true,
+      "protocol": "mandolyn",
+      "sensorId": 1
+    },
+    {
+      "id": 2,
+      "model": "010f-0102-1000",
+      "name": "Window lights",
+      "novalues": true,
+      "protocol": "zwave",
+      "sensorId": 4
+    }
+  ]
+}
+```
+
+## Get sensor information
+
+```HTTP
+GET /api/sensor/info?id={id} HTTP/1.1
+Host: your-znet-host
+
+{
+  "data": [
+    {
+      "name": "temp",
+      "scale": 0,
+      "value": 11.300000000000001
+    },
+    {
+      "name": "humidity",
+      "scale": 0,
+      "value": 62.0
+    }
+  ],
+  "id": 1,
+  "model": "temperaturehumidity",
+  "name": "Temp One",
+  "protocol": "mandolyn",
+  "sensorId": 1
+}
+```
+
 sensor/setName: Renames a sensor
 
 # Devices
+
 devices/list: Returns a list of all devices.
 device/bell: Sends bell command to devices supporting this.
 device/command: Sends a command to a device.
@@ -34,9 +93,11 @@ device/turnOn: Turns a device on.
 device/up: Send an "up" command to device.
 
 # Lua
+
 lua/call: Calls a lua function in a script. Required methods: script: The name of the script. With or witout the .lua extension. function: The name of the function to call. Any extra parameters will be sent to the function as a lua table as the first parameter.
 
 # Authenticate
+
 To be able to authenticate you need to generate a token that can be used for api calls.
 It's a three step process.
 
