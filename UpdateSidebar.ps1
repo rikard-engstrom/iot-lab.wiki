@@ -41,15 +41,15 @@ function AddFolder {
 
         $local:name = $f.Name.Substring(0, $f.Name.Length -3)
 
+        $local:href = $local:name
+        if ($local:name -Eq 'Home') { $local:href='' }
+
         if ($local:name -Like '*-‐-*') {
             $local:name = $local:name.Substring($local:name.IndexOf('-‐-') + 3)
         }
 
         $xmlWriter.WriteStartElement("li")
         
-        $local:href = $local:name
-        if ($local:name -Eq 'Home') { $local:href='' }
-
         AddLink -text $local:name -href "/$($local:href)"
         $xmlWriter.WriteEndElement()
     }

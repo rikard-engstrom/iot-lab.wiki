@@ -7,7 +7,7 @@
       <a href="https://github.com/rikard-engstrom/iot-lab/wiki/Tellstick-ZNet-Lite-v2">Tellstick-ZNet-Lite-v2</a>
       <ul>
          <li>
-            <a href="https://github.com/rikard-engstrom/iot-lab/wiki/Local-api">Local-api</a>
+            <a href="https://github.com/rikard-engstrom/iot-lab/wiki/Tellstick-ZNet-Lite-v2-‐-Local-api">Local-api</a>
          </li>
       </ul>
    </li>
