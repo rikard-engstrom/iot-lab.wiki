@@ -37,10 +37,14 @@ function AddFolder {
     
     foreach($f in $allFiles | Where-Object { $_.Directory.FullName -Eq $folder }) {
         if ($f.Name.Substring(0,1) -Eq '_') { Continue }
-        if ($f.Name -Eq "$local:folderName.md") { Continue }
+        if ($f.Name -Eq "$local:folderName.md") { Continue }       
 
         $local:name = $f.Name.Substring(0, $f.Name.Length -3)
-        Write-Host File = $f.FullName
+
+        if ($local:name -Like '*-‐-*') {
+            $local:name = $local:name.Substring($local:name.IndexOf('-‐-') + 3)
+        }
+
         $xmlWriter.WriteStartElement("li")
         
         $local:href = $local:name
@@ -56,5 +60,3 @@ function AddFolder {
 AddFolder -folder (Get-Location).ToString()
 $xmlWriter.Flush()
 $xmlWriter.Close()
-
-
