@@ -1,6 +1,5 @@
 The built in documentation for the local api in the ZNet Lite v2 is pretty useless.
 Here are my findings about the local api.
-Test
 
 # System
 
@@ -75,23 +74,116 @@ Host: your-znet-host
 }
 ```
 
-sensor/setName: Renames a sensor
+## Set sensor name
+
+```HTTP
+GET /api/sensor/setName?id=1&name=New Name HTTP/1.1
+Host: your-znet-host
+
+{
+  "status": "success"
+}
+```
 
 # Devices
 
-devices/list: Returns a list of all devices.
+## List devices
+
+```HTTP
+GET /api/devices/list HTTP/1.1
+Host: your-znet-host
+
+{
+  "device": [
+    {
+      "id": 1,
+      "methods": 0,
+      "name": "Device One",
+      "state": 0,
+      "statevalue": "",
+      "type": "device"
+    },
+    {
+      "id": 2,
+      "methods": 0,
+      "name": "Device Two",
+      "state": 0,
+      "statevalue": "",
+      "type": "device"
+    }
+  ]
+}
+```
+
+# Get device information
+
+```HTTP
+GET /api/device/info?id=1 HTTP/1.1
+Host: your-znet-host
+
+{
+  "id": 1,
+  "methods": 0,
+  "model": "selflearning:cleverio-outdoor",
+  "name": "Device One",
+  "protocol": "kangtai",
+  "state": 0,
+  "statevalue": "",
+  "type": "device"
+}
+```
+
+# Set device name
+
+```HTTP
+GET /api/device/setName?id=1&name=New Name HTTP/1.1
+Host: your-znet-host
+
+{
+  "status": "success"
+}
+```
+
+# Turn on device
+
+```HTTP
+GET /api/device/turnOn?id=1 HTTP/1.1
+Host: your-znet-host
+
+{
+  "status": "success"
+}
+```
+
+# Turn off device
+
+```HTTP
+GET /api/device/turnOff?id=1 HTTP/1.1
+Host: your-znet-host
+
+{
+  "status": "success"
+}
+```
+
+# Dim device
+
+```HTTP
+GET /api/device/dim?id=1&level=200 HTTP/1.1
+Host: your-znet-host
+
+{
+  "status": "success"
+}
+```
+
+device/down: Sends a "down" command to devices supporting this.
+device/up: Send an "up" command to device.
 device/bell: Sends bell command to devices supporting this.
 device/command: Sends a command to a device.
-device/dim: Sends a dim command to devices supporting this.
-device/down: Sends a "down" command to devices supporting this.
-device/info: Returns information about a specific device.
 device/learn: Sends a special learn command to some devices that need a special learn-command to be used from TellStick
 device/rgb: Send a command to change color on a device
-device/setName: Renames a device
 device/stop: Send a "stop" command to device.
-device/turnOff: Turns a device off.
-device/turnOn: Turns a device on.
-device/up: Send an "up" command to device.
 
 # Lua
 
