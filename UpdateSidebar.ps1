@@ -10,7 +10,7 @@ function AddLink {
     param ([string] $text, [string] $href)
 
     $xmlWriter.WriteStartElement('a')
-    $xmlWriter.WriteAttributeString('href', '..'+$href.Replace('\','/'))
+    $xmlWriter.WriteAttributeString('href', 'https://github.com/rikard-engstrom/iot-lab/wiki'+$href.Replace('\','/'))
     $xmlWriter.WriteString($text)
     $xmlWriter.WriteEndElement()    
 }
@@ -43,9 +43,10 @@ function AddFolder {
         Write-Host File = $f.FullName
         $xmlWriter.WriteStartElement("li")
         
+        $local:href = $local:name
+        if ($local:name -Eq 'Home') { $local:href='' }
 
-
-        AddLink -text $local:name -href "/$($local:name)"
+        AddLink -text $local:name -href "/$($local:href)"
         $xmlWriter.WriteEndElement()
     }
 
